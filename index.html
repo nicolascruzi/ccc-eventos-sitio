@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCC Eventos · Arriendo de pista de baile en Chile</title>
+<meta name="description" content="Arriendo de pista de baile ajedrez blanco y negro para eventos en Chile: matrimonios, cumpleaños, fiestas de empresa y más. Traslado, montaje y retiro incluidos. Calcula tu precio en línea.">
+<meta property="og:title" content="CCC Eventos · La pista de tus mejores momentos">
+<meta property="og:description" content="Pista de baile blanco y negro para eventos en Chile. Montaje incluido. Calcula tu precio.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F3EE,#121110);--ink:light-dark(#111111,#F3EFE8);--soft:light-dark(#5E5A53,#B9B2A6);
+--card:light-dark(#FFFFFF,#1C1A18);--line:light-dark(#E2DCD1,#34302B);
+--gold:#D4A24C;--goldd:light-dark(#8C6A2E,#E2B868);
+--dark:#111111;--cream:#F6F3EE;--w:#FCFBF8;--b:#161616}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid currentColor}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#111}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:13px;color:var(--soft)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--dark) 94%,transparent);color:var(--cream);backdrop-filter:blur(6px)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"DM Serif Display",Georgia,serif;font-size:22px}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;opacity:.85}.links a:hover{opacity:1;color:var(--gold)}
+nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--dark);color:var(--cream)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#CFC8BB;margin-top:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px;font-size:15px;color:#CFC8BB}
+.hero .facts b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;color:var(--gold)}
+.tag{display:inline-block;font-size:14px;color:var(--gold);margin-bottom:14px}
+#heroArt{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}#heroArt{order:-1;max-height:340px}}
+.checker{height:14px;background:repeating-linear-gradient(90deg,var(--b) 0 14px,var(--w) 14px 28px)}
+
+/* anatomy */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px 32px;margin-top:28px}
+.specs h3{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:17px;margin-bottom:4px}
+.specs p{color:var(--soft);font-size:15.5px}
+#anat{width:100%;height:auto}
+
+/* configurador */
+.cfg{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--bg);border-radius:14px;padding:clamp(14px,3vw,28px);display:flex;justify-content:center}
+#plan{width:100%;height:auto;max-height:460px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.presets button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:6px}
+.field label span{font-weight:400;color:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+select,input[type=number]{width:100%;font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.total{margin-top:10px;padding:20px 22px;border-radius:14px;background:var(--dark);color:var(--cream)}
+.total .big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(34px,4vw,46px);color:var(--gold);line-height:1.1}
+.total dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:14px 0 0;font-size:14.5px;color:#CFC8BB}
+.total dd{margin:0;text-align:right;color:var(--cream)}
+.total .btn{margin-top:16px;width:100%;justify-content:center}
+
+/* paquetes */
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:32px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pack svg{width:100%;height:120px}
+.pack .p{font-family:"DM Serif Display",Georgia,serif;font-size:30px}
+.pack .p small{font-family:Inter,sans-serif;font-size:14px;color:var(--soft)}
+.pack ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+
+/* incluye */
+.inc{background:var(--dark);color:var(--cream)}
+.incg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:28px}
+@media(max-width:820px){.incg{grid-template-columns:minmax(0,1fr)}}
+.incg ul{list-style:none;margin:0;padding:0}
+.incg li{padding:14px 0 14px 30px;border-bottom:1px solid #2E2B27;position:relative}
+.incg li::before{content:"";position:absolute;left:4px;top:21px;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+.incg li b{display:block}
+.incg li span{color:#B9B2A6;font-size:15px}
+.incg h3{color:var(--gold);font-size:24px;margin-bottom:4px}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:32px;counter-reset:s}
+.step{padding:22px 22px 22px 0;border-top:3px solid var(--ink)}
+.step+.step{padding-left:22px}
+@media(max-width:960px){.step+.step{padding-left:0}}
+.step i{font-style:normal;font-family:"DM Serif Display",Georgia,serif;font-size:40px;color:var(--goldd);display:block;line-height:1}
+.step h3{font-family:Inter,sans-serif;font-weight:600;font-size:17px;margin:10px 0 6px}
+.step p{color:var(--soft);font-size:15.5px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:600;font-size:17px;list-style:none;gap:12px}
+summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--goldd)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--soft);max-width:70ch}
+
+/* cta */
+.cta{background:var(--gold);color:#111;text-align:center}
+.cta .lead{color:#2a2418;margin:14px auto 0}
+.phones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.cta .btn{border-color:#111}
+.cta .btn.pri{background:#111;color:var(--gold);border-color:#111}
+footer{background:var(--dark);color:#B9B2A6;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--cream)}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="in">
+  <a class="brand" href="#inicio"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="13" height="13" fill="#F6F3EE"/><rect x="18.5" y="1.5" width="12" height="12" fill="none" stroke="#F6F3EE" stroke-width="1.6"/><rect x="18" y="18" width="13" height="13" fill="#F6F3EE"/><rect x="1.5" y="17" width="12" height="12" fill="#D4A24C" transform="rotate(-14 7.5 23)"/></svg>CCC Eventos</a>
+  <div class="links"><a href="#pista">La pista</a><a href="#precio">Precios</a><a href="#incluye">Qué incluye</a><a href="#faq">Preguntas</a></div>
+  <a class="btn pri" href="https://wa.me/56993573428?text=Hola%2C%20quiero%20cotizar%20la%20pista%20de%20baile" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+ </div>
+</nav>
+
+<header class="hero band" id="inicio">
+ <div class="in">
+  <div>
+   <span class="tag">Arriendo de pista de baile · Chile</span>
+   <h1>La pista de tus mejores momentos</h1>
+   <p class="lead">Arrendamos una pista de baile modular en blanco y negro, del tamaño que necesite tu evento: matrimonios, cumpleaños, aniversarios o fiestas de empresa. La llevamos, la instalamos sobre el piso de tu centro de eventos, jardín o carpa, y la retiramos cuando termina el baile.</p>
+   <div class="ctas">
+    <a class="btn pri" href="#precio">Calcula tu precio</a>
+    <a class="btn" href="#pista">Ver cómo es la pista</a>
+   </div>
+   <div class="facts">
+    <div><b>24 a 111 m²</b>armable a tu medida</div>
+    <div><b>$7.500</b>por m² + IVA</div>
+    <div><b>Montaje</b>y traslado incluidos</div>
+   </div>
+  </div>
+  <svg id="heroArt" viewBox="0 0 640 470" role="img" aria-label="Ilustración de la pista ajedrez blanco y negro armada, con luces colgantes y parejas bailando"></svg>
+ </div>
+</header>
+<div class="checker" aria-hidden="true"></div>
+
+<section class="band" id="pista">
+ <div class="in two">
+  <div>
+   <h2>Qué es exactamente lo que arriendas</h2>
+   <p class="lead" style="margin-top:16px">Una pista profesional hecha de paneles cuadrados que se encajan entre sí, como un tablero de ajedrez gigante. Se arma sobre cualquier superficie plana y queda rodeada de rampas biseladas para que nadie se tropiece al subir o bajar.</p>
+   <div class="specs">
+    <div><h3>Paneles de 61 × 61 cm</h3><p>Blancos y negros alternados. Tenemos 300 paneles, así que la pista crece o se achica de a 61 cm por lado.</p></div>
+    <div><h3>Color sin pintura</h3><p>La superficie no está pintada ni impresa, así que no se descascara ni mancha los vestidos.</p></div>
+    <div><h3>Rampas en todo el borde</h3><p>Bordes biselados en el perímetro, con piezas de esquina, para una terminación limpia y segura con tacos.</p></div>
+    <div><h3>Desde 24 m² hasta 111 m²</h3><p>Desde una pista íntima de 4,9 × 4,9 m hasta una de 12,2 × 9,2 m para fiestas grandes.</p></div>
+   </div>
+  </div>
+  <svg id="anat" viewBox="0 0 650 470" role="img" aria-label="Detalle de los paneles de 61 por 61 centímetros encajados, con la rampa biselada en el borde"></svg>
+ </div>
+</section>
+
+<section class="band cfg" id="precio">
+ <div class="in">
+  <h2>Arma tu pista y mira el precio</h2>
+  <p class="lead" style="margin-top:14px">Elige un tamaño o ajusta los paneles. El dibujo está a escala y el precio se calcula con nuestra tarifa vigente.</p>
+  <div class="cgrid">
+   <div class="stage"><svg id="plan" role="img" aria-label="Vista desde arriba de la pista elegida, a escala"></svg></div>
+   <div>
+    <div class="presets" id="presets"></div>
+    <div class="field"><label for="largo">Largo <span id="largoTxt"></span></label><input type="range" id="largo" min="4" max="20" step="1" value="10"></div>
+    <div class="field"><label for="ancho">Ancho <span id="anchoTxt"></span></label><input type="range" id="ancho" min="4" max="15" step="1" value="10"></div>
+    <div class="row2">
+     <div class="field"><label for="mes">Mes del evento</label><select id="mes"></select></div>
+     <div class="field"><label for="km">Km desde Santiago</label><input type="number" id="km" min="0" max="300" value="20" inputmode="numeric"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fuera"> Montaje fuera de horario o con urgencia</label>
+    <div class="total" aria-live="polite">
+     <div style="font-size:14px;color:#CFC8BB">Precio referencial, IVA incluido</div>
+     <div class="big" id="tot"></div>
+     <dl id="det"></dl>
+     <a class="btn pri" id="wa" href="#" target="_blank" rel="noopener">Pedir esta cotización por WhatsApp</a>
+    </div>
+    <p class="note" style="margin-top:10px">El precio final lo confirmamos en la cotización formal, según fecha, lugar y acceso para el montaje.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tamanos">
+ <div class="in">
+  <h2>Tamaños más pedidos</h2>
+  <p class="lead" style="margin-top:14px">Como referencia, calcula 1 m² de pista por cada 4 invitados: no todos bailan a la vez. Precios de temporada baja (abril a septiembre), más IVA.</p>
+  <div class="packs" id="packs"></div>
+ </div>
+</section>
+
+<section class="band inc" id="incluye">
+ <div class="in">
+  <h2>Un precio por m², con el servicio completo</h2>
+  <div class="incg">
+   <div>
+    <h3>Incluido en el precio</h3>
+    <ul>
+     <li><b>Traslado ida y vuelta</b><span>Hasta 30 km desde nuestra bodega.</span></li>
+     <li><b>Montaje y retiro</b><span>Dos instaladores arman la pista antes del evento y la desarman al final, también fines de semana.</span></li>
+     <li><b>Limpieza</b><span>La pista llega limpia y nos encargamos de limpiarla después.</span></li>
+     <li><b>Coordinación</b><span>Hablamos con tu centro de eventos o banquetera para acordar medidas, acceso y horario.</span></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Condiciones</h3>
+    <ul>
+     <li><b>Mínimo facturable de 24 m²</b><span>Pistas más chicas se cobran como 24 m².</span></li>
+     <li><b>Temporada alta +10%</b><span>Eventos entre octubre y marzo: $8.250 por m² + IVA.</span></li>
+     <li><b>Distancias mayores</b><span>$1.000 + IVA por cada km de ida sobre los 30 km. Montaje fuera de horario o urgente: $50.000 + IVA.</span></li>
+     <li><b>Reserva con 50%</b><span>El resto se paga hasta 7 días antes del evento. La cotización dura 15 días.</span></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="como">
+ <div class="in">
+  <h2>Cómo reservar</h2>
+  <div class="steps">
+   <div class="step"><i>1</i><h3>Escríbenos</h3><p>Cuéntanos fecha, lugar y número de invitados por WhatsApp.</p></div>
+   <div class="step"><i>2</i><h3>Recibe tu cotización</h3><p>Te mandamos el tamaño recomendado y el precio final en PDF.</p></div>
+   <div class="step"><i>3</i><h3>Reserva la fecha</h3><p>Con el 50% de anticipo la pista queda bloqueada para tu evento.</p></div>
+   <div class="step"><i>4</i><h3>A bailar</h3><p>Llegamos antes, la armamos, y la retiramos cuando termina la fiesta.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+ <div class="in" style="max-width:860px;margin-inline:auto">
+  <h2 style="margin-bottom:18px">Preguntas frecuentes</h2>
+  <details><summary>¿Se puede poner sobre pasto?</summary><p>Sí, siempre que el terreno esté parejo y firme. La pista necesita una superficie plana: si hay desniveles, lo revisamos contigo antes de cotizar.</p></details>
+  <details><summary>¿Cuánto se demora el montaje?</summary><p>Coordinamos el horario con tu centro de eventos para que la pista esté lista antes de que lleguen los invitados. El retiro lo hacemos al final de la fiesta o al día siguiente, según lo que permita el lugar.</p></details>
+  <details><summary>¿Qué tamaño necesito?</summary><p>Una regla útil es 1 m² por cada 4 invitados. Para 150 invitados, una pista de unos 37 m² (6,1 × 6,1 m) funciona bien. Si quieres que todos bailen a la vez, súbele un tamaño.</p></details>
+  <details><summary>¿Es una pista con luces LED?</summary><p>No. Es una pista clásica ajedrez blanco y negro, pensada para verse elegante en fotos y combinar con cualquier decoración.</p></details>
+  <details><summary>¿Desde cuándo está disponible?</summary><p>Estamos tomando reservas para eventos desde febrero de 2027.</p></details>
+  <details><summary>¿Emiten boleta o factura?</summary><p>Sí. Somos CCC Eventos SpA y emitimos boleta o factura electrónica por cada pago.</p></details>
+ </div>
+</section>
+
+<section class="band cta" id="contacto">
+ <div class="in">
+  <h2>¿Tienes fecha? Cotiza tu pista</h2>
+  <p class="lead">Respondemos por WhatsApp con el tamaño recomendado y el precio final.</p>
+  <div class="phones">
+   <a class="btn pri" href="https://wa.me/56993573428" target="_blank" rel="noopener">+56 9 9357 3428</a>
+   <a class="btn" href="https://wa.me/56956429528" target="_blank" rel="noopener">+56 9 5642 9528</a>
+   <a class="btn" href="https://wa.me/56956256268" target="_blank" rel="noopener">+56 9 5625 6268</a>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+ <div class="in">
+  <span class="brand">CCC Eventos</span>
+  <span>Arriendo de pista de baile para eventos · Chile</span>
+  <span>CCC Eventos SpA</span>
+ </div>
+</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const P=0.61, M2P=P*P, PRECIO=7500, ALTA=0.10, MIN=24, KMINC=30, KMREC=1000, FUERA=50000, IVA=0.19;
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const altaM=m=>m>=9||m<=2; // octubre a marzo (0-indexado)
+const clp=x=>'$'+Math.round(x).toLocaleString('es-CL');
+const num=(x,d=1)=>x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+
+function precio(L,A,mes,km,fuera){
+ const m2=L*A*M2P, fact=Math.max(m2,MIN), pm2=PRECIO*(altaM(mes)?1+ALTA:1);
+ const arriendo=fact*pm2, rkm=Math.max(0,km-KMINC)*KMREC, rh=fuera?FUERA:0;
+ const neto=Math.round(arriendo+rkm+rh), iva=Math.round(neto*IVA);
+ return {m2,fact,pm2,arriendo,rkm,rh,neto,iva,total:neto+iva};
+}
+const invit=m2=>Math.round(m2*4/10)*10;
+
+/* ---------- hero: pista en perspectiva isométrica ---------- */
+function hero(){
+ const s=$('heroArt'), C=10,R=8, w=56,h=29, ox=320, oy=128, th=10;
+ const pt=(i,j)=>[ox+(i-j)*w/2, oy+(i+j)*h/2];
+ const poly=(pts,f,extra='')=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${f}" ${extra}/>`;
+ let g='';
+ // halo y sombra
+ g+=`<defs><radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3a2f1c"/><stop offset=".7" stop-color="#111"/></radialGradient>
+ <linearGradient id="rampL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8a84"/><stop offset="1" stop-color="#5d5a55"/></linearGradient></defs>`;
+ g+=`<rect width="640" height="470" fill="url(#glow)"/>`;
+ // sombra proyectada
+ const c0=pt(0,0),c1=pt(C,0),c2=pt(C,R),c3=pt(0,R);
+ g+=poly([[c0[0],c0[1]+30],[c1[0]+26,c1[1]+30],[c2[0],c2[1]+40],[c3[0]-26,c3[1]+30]],'#000','opacity=".45" ');
+ // rampa perimetral (borde)
+ const e=14;
+ g+=poly([[c3[0],c3[1]+th],[c2[0],c2[1]+th],[c2[0],c2[1]+th+e*0.55],[c3[0]-e,c3[1]+th+e*0.3]],'url(#rampL)');
+ g+=poly([[c2[0],c2[1]+th],[c1[0],c1[1]+th],[c1[0]+e,c1[1]+th+e*0.3],[c2[0],c2[1]+th+e*0.55]],'#4a4743');
+ // cantos (grosor)
+ g+=poly([c3,c2,[c2[0],c2[1]+th],[c3[0],c3[1]+th]],'#2b2a28');
+ g+=poly([c2,c1,[c1[0],c1[1]+th],[c2[0],c2[1]+th]],'#1d1c1b');
+ // paneles
+ for(let i=0;i<C;i++)for(let j=0;j<R;j++){
+  const f=(i+j)%2?'#161616':'#FCFBF8';
+  g+=poly([pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1)],f);
+ }
+ // brillo cálido sobre la pista
+ g+=poly([c0,c1,c2,c3],'#D4A24C','opacity=".10"');
+ // luces colgantes
+ let path='M10 40 Q 170 95 330 52 T 630 58', path2='M0 90 Q 160 140 320 108 T 640 120';
+ g+=`<path d="${path}" stroke="#6b5a3b" fill="none" stroke-width="1.5"/><path d="${path2}" stroke="#6b5a3b" fill="none" stroke-width="1.5" opacity=".7"/>`;
+ const bulbs=(pth,n,r)=>{const tmp=document.createElementNS(NS,'path');tmp.setAttribute('d',pth);s.appendChild(tmp);const L=tmp.getTotalLength();let o='';for(let k=1;k<n;k++){const q=tmp.getPointAtLength(L*k/n);o+=`<circle cx="${q.x}" cy="${q.y+6}" r="${r*2.6}" fill="#F7C873" opacity=".12"/><circle cx="${q.x}" cy="${q.y+6}" r="${r}" fill="#FFE2A6"/>`}tmp.remove();return o};
+ g+=bulbs(path,14,3.4)+bulbs(path2,12,2.6);
+ // parejas (siluetas simples)
+ const pareja=(x,y,sc,c)=>`<g transform="translate(${x} ${y}) scale(${sc})" fill="${c}">
+  <circle cx="-9" cy="-92" r="8"/><path d="M-17-82 q8-4 16 0 l3 34 l-4 44 h-6 l-2-38 l-3 38 h-6 l-2-44 z"/>
+  <circle cx="10" cy="-88" r="7"/><path d="M3-79 q7-3 14 0 l2 18 q10 30 14 61 h-44 q4-31 12-61 z"/>
+  <path d="M-2-70 q8 6 14 0" stroke="${c}" stroke-width="4" fill="none"/></g>`;
+ g+=pareja(245,250,.9,'#1a1714')+pareja(410,238,.8,'#1a1714')+pareja(330,300,1.05,'#0d0c0b');
+ // cota
+ g+=`<text x="${(c2[0]+c1[0])/2+40}" y="${(c2[1]+c1[1])/2+48}" fill="#B9B2A6" font-family="Inter,sans-serif" font-size="13" transform="rotate(-27 ${(c2[0]+c1[0])/2+40} ${(c2[1]+c1[1])/2+48})">6,1 m</text>`;
+ g+=`<text x="${(c3[0]+c2[0])/2-70}" y="${(c3[1]+c2[1])/2+40}" fill="#B9B2A6" font-family="Inter,sans-serif" font-size="13" transform="rotate(27 ${(c3[0]+c2[0])/2-70} ${(c3[1]+c2[1])/2+40})">4,9 m</text>`;
+ s.innerHTML=g+s.innerHTML;
+}
+
+/* ---------- detalle de paneles ---------- */
+function anat(){
+ const s=$('anat'), sz=105, x0=100, y0=70;
+ let g=`<rect x="10" y="20" width="630" height="430" rx="16" fill="var(--card)" stroke="var(--line)"/>`;
+ for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+  const f=(r+c)%2?'#161616':'#FCFBF8';
+  g+=`<rect x="${x0+c*sz}" y="${y0+r*sz}" width="${sz}" height="${sz}" fill="${f}" stroke="#9a958d" stroke-width="1"/>`;
+ }
+ // rampa izquierda e inferior
+ g+=`<polygon points="${x0},${y0} ${x0-34},${y0+14} ${x0-34},${y0+3*sz+34} ${x0},${y0+3*sz}" fill="#77736c"/>`;
+ g+=`<polygon points="${x0},${y0+3*sz} ${x0-34},${y0+3*sz+34} ${x0+3*sz},${y0+3*sz+34} ${x0+3*sz},${y0+3*sz}" fill="#5e5a54"/>`;
+ // cota 61 cm
+ const yy=y0-24;
+ g+=`<path d="M${x0+2*sz} ${yy} H${x0+3*sz} M${x0+2*sz} ${yy-7} v14 M${x0+3*sz} ${yy-7} v14" stroke="var(--soft)" stroke-width="1.5"/>`;
+ g+=`<text x="${x0+2.5*sz}" y="${yy-10}" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="var(--ink)">61 cm</text>`;
+ // etiquetas
+ const lab=(x,y,tx,ty,t1,t2)=>`<circle cx="${x}" cy="${y}" r="5" fill="#D4A24C"/><path d="M${x} ${y} L${tx} ${ty}" stroke="#D4A24C" stroke-width="1.5"/><text x="${tx+(tx>x?6:-6)}" y="${ty+4}" text-anchor="${tx>x?'start':'end'}" font-family="Inter,sans-serif" font-size="14.5" fill="var(--ink)" font-weight="600">${t1}<tspan x="${tx+(tx>x?6:-6)}" dy="18" font-weight="400" fill="var(--soft)">${t2}</tspan></text>`;
+ g+=lab(x0+sz-1,y0+sz*0.5,x0+sz*3+8,y0+sz*0.5,'Encaje entre paneles','se arma sin pegamento');
+ g+=lab(x0+sz*1.5,y0+3*sz+17,x0+3*sz+8,y0+3*sz+17,'Rampa biselada','en todo el borde');
+ g+=lab(x0+sz*2.5,y0+sz*1.5,x0+sz*3+8,y0+sz*1.9,'Color integral','sin pintura');
+ s.innerHTML=g;
+}
+
+/* ---------- configurador ---------- */
+const PRESETS=[{n:'Íntima',L:8,A:8},{n:'Clásica',L:10,A:10},{n:'Gran fiesta',L:14,A:12},{n:'Máxima',L:20,A:15}];
+const st={L:10,A:10};
+function plan(){
+ const s=$('plan'), L=st.L, A=st.A, maxL=20, maxA=15, u=22, pad=46;
+ const W=maxL*u+pad*2, H=maxA*u+pad*2;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const x0=pad+(maxL-L)*u/2, y0=pad+(maxA-A)*u/2;
+ let g=`<rect x="${pad-6}" y="${pad-6}" width="${maxL*u+12}" height="${maxA*u+12}" fill="none" stroke="var(--line)" stroke-dasharray="4 5"/>`;
+ g+=`<text x="${pad}" y="${pad-14}" font-family="Inter,sans-serif" font-size="12" fill="var(--soft)">Tamaño máximo: 12,2 × 9,2 m</text>`;
+ g+=`<rect x="${x0-7}" y="${y0-7}" width="${L*u+14}" height="${A*u+14}" rx="3" fill="#77736c"/>`;
+ for(let i=0;i<L;i++)for(let j=0;j<A;j++)g+=`<rect x="${x0+i*u}" y="${y0+j*u}" width="${u}" height="${u}" fill="${(i+j)%2?'#161616':'#FCFBF8'}"/>`;
+ g+=`<text x="${x0+L*u/2}" y="${y0+A*u+30}" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="var(--ink)">${num(L*P)} m</text>`;
+ g+=`<text x="${x0-18}" y="${y0+A*u/2}" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="var(--ink)" transform="rotate(-90 ${x0-18} ${y0+A*u/2})">${num(A*P)} m</text>`;
+ s.innerHTML=g;
+}
+function calc(){
+ const mes=+$('mes').value, km=Math.max(0,+$('km').value||0), f=$('fuera').checked;
+ const r=precio(st.L,st.A,mes,km,f);
+ $('largoTxt').textContent=`${st.L} paneles · ${num(st.L*P)} m`;
+ $('anchoTxt').textContent=`${st.A} paneles · ${num(st.A*P)} m`;
+ $('tot').textContent=clp(r.total);
+ const rows=[
+  ['Superficie',`${num(r.m2)} m² · ${st.L*st.A} paneles`],
+  ['Invitados sugeridos',`hasta ~${invit(r.m2)}`],
+  [`Arriendo (${num(r.fact)} m² × ${clp(r.pm2)})`,clp(r.arriendo)],
+  r.m2<MIN?['','Se cobra el mínimo de 24 m²']:null,
+  ['Traslado, montaje y retiro',r.rkm?clp(r.rkm):'Incluido'],
+  r.rh?['Fuera de horario',clp(r.rh)]:null,
+  ['Neto',clp(r.neto)],['IVA 19%',clp(r.iva)],
+  ['Temporada',altaM(mes)?'Alta (oct–mar)':'Baja (abr–sep)']
+ ].filter(Boolean);
+ $('det').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+ const msg=`Hola, quiero cotizar la pista de baile: ${num(st.L*P)} x ${num(st.A*P)} m (${num(r.m2)} m²), evento en ${MESES[mes].toLowerCase()}, a unos ${km} km. Precio referencial ${clp(r.total)} con IVA.`;
+ $('wa').href='https://wa.me/56993573428?text='+encodeURIComponent(msg);
+ document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===st.L&&+b.dataset.a===st.A));
+ plan();
+}
+function packs(){
+ $('packs').innerHTML=PRESETS.map(p=>{
+  const r=precio(p.L,p.A,4,0,false), u=Math.min(150/p.L,110/p.A);
+  let sq='';for(let i=0;i<p.L;i++)for(let j=0;j<p.A;j++)sq+=`<rect x="${i*u}" y="${j*u}" width="${u}" height="${u}" fill="${(i+j)%2?'#161616':'#FCFBF8'}"/>`;
+  return `<article class="pack"><svg viewBox="-4 -4 ${p.L*u+8} ${p.A*u+8}" preserveAspectRatio="xMinYMid meet"><rect x="-4" y="-4" width="${p.L*u+8}" height="${p.A*u+8}" fill="#77736c"/>${sq}</svg>
+  <h3>${p.n}</h3><div class="p">${clp(r.neto)} <small>+ IVA</small></div>
+  <ul><li>${num(p.L*P)} × ${num(p.A*P)} m · ${num(p.L*p.A*M2P)} m²</li><li>Hasta ~${invit(p.L*p.A*M2P)} invitados</li><li>Temporada alta: ${clp(precio(p.L,p.A,0,0,false).neto)} + IVA</li></ul></article>`;
+ }).join('');
+}
+function init(){
+ hero(); anat(); packs();
+ $('mes').innerHTML=MESES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+ $('mes').value='1';
+ $('presets').innerHTML=PRESETS.map(p=>`<button type="button" data-l="${p.L}" data-a="${p.A}">${p.n} · ${num(p.L*p.A*M2P,0)} m²</button>`).join('');
+ $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.L=+b.dataset.l;st.A=+b.dataset.a;$('largo').value=st.L;$('ancho').value=st.A;calc()});
+ $('largo').addEventListener('input',e=>{st.L=+e.target.value;calc()});
+ $('ancho').addEventListener('input',e=>{st.A=+e.target.value;calc()});
+ ['mes','km','fuera'].forEach(i=>$(i).addEventListener('input',calc));
+ // valores restaurados tras una recarga
+ st.L=+$('largo').value; st.A=+$('ancho').value;
+ calc();
+}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',init);else init();
+}
+</script>
+
+</body>
+</html>
