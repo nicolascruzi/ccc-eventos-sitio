@@ -139,7 +139,7 @@ footer .brand{color:var(--cream)}
 <nav>
  <div class="in">
   <a class="brand" href="#inicio"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="13" height="13" fill="#F6F3EE"/><rect x="18.5" y="1.5" width="12" height="12" fill="none" stroke="#F6F3EE" stroke-width="1.6"/><rect x="18" y="18" width="13" height="13" fill="#F6F3EE"/><rect x="1.5" y="17" width="12" height="12" fill="#D4A24C" transform="rotate(-14 7.5 23)"/></svg>CCC Eventos</a>
-  <div class="links"><a href="#pista">La pista</a><a href="#precio">Precios</a><a href="#incluye">Qué incluye</a><a href="#faq">Preguntas</a></div>
+  <div class="links"><a href="#pista">La pista</a><a href="#patrones">Patrones</a><a href="#precio">Precios</a><a href="#incluye">Qué incluye</a><a href="#faq">Preguntas</a></div>
   <a class="btn pri" href="https://wa.me/56993573428?text=Hola%2C%20quiero%20cotizar%20la%20pista%20de%20baile" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
  </div>
 </nav>
@@ -178,6 +178,14 @@ footer .brand{color:var(--cream)}
    </div>
   </div>
   <svg id="anat" viewBox="0 0 650 470" role="img" aria-label="Detalle de los paneles de 61 por 61 centímetros encajados, con la rampa biselada en el borde"></svg>
+ </div>
+</section>
+
+<section class="band" id="patrones" style="padding-top:0">
+ <div class="in">
+  <h2>No solo ajedrez: otros patrones posibles</h2>
+  <p class="lead" style="margin-top:14px">Como cada panel es una pieza cuadrada de 61 cm, el mismo set se puede ordenar en distintos diseños además del clásico blanco y negro alternado. Estos son algunos ejemplos; cotiza el que te guste.</p>
+  <div class="packs" id="patternsGrid"></div>
  </div>
 </section>
 
@@ -409,6 +417,21 @@ function calc(){
  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===st.L&&+b.dataset.a===st.A));
  plan();
 }
+/* ---------- galería de patrones alternativos ---------- */
+const PATTERNS=[
+ {n:'Ajedrez clásico',d:'Blanco y negro alternado, el diseño de siempre.',f:(i,j,L,A)=>(i+j)%2?'#161616':'#FCFBF8'},
+ {n:'Franjas',d:'Líneas rectas en vez de cuadrícula, se nota más alargada.',f:(i,j)=>i%2?'#161616':'#FCFBF8'},
+ {n:'Marco negro, centro blanco',d:'Borde negro continuo alrededor y centro en blanco liso.',f:(i,j,L,A)=>(i===0||j===0||i===L-1||j===A-1)?'#161616':'#FCFBF8'},
+ {n:'Diagonal',d:'El ajedrez girado en diagonal, efecto más dinámico.',f:(i,j)=>((i+j)%4<2)?'#161616':'#FCFBF8'}
+];
+function patternsGrid(){
+ $('patternsGrid').innerHTML=PATTERNS.map(p=>{
+  const L=8,A=8,u=16;
+  let sq='';for(let i=0;i<L;i++)for(let j=0;j<A;j++)sq+=`<rect x="${i*u}" y="${j*u}" width="${u}" height="${u}" fill="${p.f(i,j,L,A)}"/>`;
+  return `<article class="pack"><svg viewBox="-4 -4 ${L*u+8} ${A*u+8}" preserveAspectRatio="xMinYMid meet"><rect x="-4" y="-4" width="${L*u+8}" height="${A*u+8}" fill="#77736c"/>${sq}</svg>
+  <h3>${p.n}</h3><p style="color:var(--soft);font-size:15px">${p.d}</p></article>`;
+ }).join('');
+}
 function packs(){
  $('packs').innerHTML=PRESETS.map(p=>{
   const r=precio(p.L,p.A,4,0,false), u=Math.min(150/p.L,110/p.A);
@@ -419,7 +442,7 @@ function packs(){
  }).join('');
 }
 function init(){
- hero(); anat(); packs();
+ hero(); anat(); packs(); patternsGrid();
  $('mes').innerHTML=MESES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
  $('mes').value='1';
  $('presets').innerHTML=PRESETS.map(p=>`<button type="button" data-l="${p.L}" data-a="${p.A}">${p.n} · ${num(p.L*p.A*M2P,0)} m²</button>`).join('');
