@@ -98,14 +98,11 @@ select,input[type=number]{width:100%;font:16px Inter,sans-serif;min-height:46px;
 
 /* incluye */
 .inc{background:var(--dark);color:var(--cream)}
-.incg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:28px}
-@media(max-width:820px){.incg{grid-template-columns:minmax(0,1fr)}}
-.incg ul{list-style:none;margin:0;padding:0}
-.incg li{padding:14px 0 14px 30px;border-bottom:1px solid #2E2B27;position:relative}
-.incg li::before{content:"";position:absolute;left:4px;top:21px;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+.incg ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px 32px}
+.incg li{padding:16px 0 16px 30px;border-top:1px solid #2E2B27;position:relative}
+.incg li::before{content:"";position:absolute;left:4px;top:23px;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
 .incg li b{display:block}
 .incg li span{color:#B9B2A6;font-size:15px}
-.incg h3{color:var(--gold);font-size:24px;margin-bottom:4px}
 
 /* pasos */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:32px;counter-reset:s}
@@ -169,13 +166,7 @@ footer .brand{color:var(--cream)}
  <div class="in two">
   <div>
    <h2>Qué es exactamente lo que arriendas</h2>
-   <p class="lead" style="margin-top:16px">Una pista profesional hecha de paneles cuadrados que se encajan entre sí, como un tablero de ajedrez gigante. Se arma sobre cualquier superficie plana y queda rodeada de rampas biseladas para que nadie se tropiece al subir o bajar.</p>
-   <div class="specs">
-    <div><h3>Paneles de 61 × 61 cm</h3><p>Blancos y negros alternados. Tenemos 300 paneles, así que la pista crece o se achica de a 61 cm por lado.</p></div>
-    <div><h3>Color sin pintura</h3><p>La superficie no está pintada ni impresa, así que no se descascara ni mancha los vestidos.</p></div>
-    <div><h3>Rampas en todo el borde</h3><p>Bordes biselados en el perímetro, con piezas de esquina, para una terminación limpia y segura con tacos.</p></div>
-    <div><h3>Desde 24 m² hasta 111 m²</h3><p>Desde una pista íntima de 4,9 × 4,9 m hasta una de 12,2 × 9,2 m para fiestas grandes.</p></div>
-   </div>
+   <p class="lead" style="margin-top:16px">Una pista modular de paneles cuadrados de 61 × 61 cm, blanco y negro, con rampa en todo el borde para subir y bajar seguro. Se arma del tamaño que tú necesites, desde 24 hasta 111 m².</p>
   </div>
   <svg id="anat" viewBox="0 0 650 470" role="img" aria-label="Detalle de los paneles de 61 por 61 centímetros encajados, con la rampa biselada en el borde"></svg>
  </div>
@@ -183,8 +174,8 @@ footer .brand{color:var(--cream)}
 
 <section class="band" id="patrones" style="padding-top:0">
  <div class="in">
-  <h2>No solo ajedrez: otros patrones posibles</h2>
-  <p class="lead" style="margin-top:14px">Como cada panel es una pieza cuadrada de 61 cm, el mismo set se puede ordenar en distintos diseños además del clásico blanco y negro alternado. Estos son algunos ejemplos; cotiza el que te guste.</p>
+  <h2>No solo ajedrez</h2>
+  <p class="lead" style="margin-top:14px">Los mismos paneles se pueden armar en otros diseños, no solo el clásico blanco y negro.</p>
   <div class="packs" id="patternsGrid"></div>
  </div>
 </section>
@@ -219,45 +210,20 @@ footer .brand{color:var(--cream)}
 <section class="band" id="tamanos">
  <div class="in">
   <h2>Tamaños más pedidos</h2>
-  <p class="lead" style="margin-top:14px">Como referencia, calcula 1 m² de pista por cada 4 invitados: no todos bailan a la vez. Precios de temporada baja (abril a septiembre), más IVA.</p>
+  <p class="lead" style="margin-top:14px">Guía rápida: 1 m² de pista por cada 4 invitados.</p>
   <div class="packs" id="packs"></div>
  </div>
 </section>
 
 <section class="band inc" id="incluye">
  <div class="in">
-  <h2>Un precio por m², con el servicio completo</h2>
+  <h2>Qué incluye y cómo reservar</h2>
   <div class="incg">
-   <div>
-    <h3>Incluido en el precio</h3>
-    <ul>
-     <li><b>Traslado ida y vuelta</b><span>Hasta 30 km desde nuestra bodega.</span></li>
-     <li><b>Montaje y retiro</b><span>Dos instaladores arman la pista antes del evento y la desarman al final, también fines de semana.</span></li>
-     <li><b>Limpieza</b><span>La pista llega limpia y nos encargamos de limpiarla después.</span></li>
-     <li><b>Coordinación</b><span>Hablamos con tu centro de eventos o banquetera para acordar medidas, acceso y horario.</span></li>
-    </ul>
-   </div>
-   <div>
-    <h3>Condiciones</h3>
-    <ul>
-     <li><b>Mínimo facturable de 24 m²</b><span>Pistas más chicas se cobran como 24 m².</span></li>
-     <li><b>Temporada alta +10%</b><span>Eventos entre octubre y marzo: $8.250 por m² + IVA.</span></li>
-     <li><b>Distancias mayores</b><span>$1.000 + IVA por cada km de ida sobre los 30 km. Montaje fuera de horario o urgente: $50.000 + IVA.</span></li>
-     <li><b>Reserva con 50%</b><span>El resto se paga hasta 7 días antes del evento. La cotización dura 15 días.</span></li>
-    </ul>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="como">
- <div class="in">
-  <h2>Cómo reservar</h2>
-  <div class="steps">
-   <div class="step"><i>1</i><h3>Escríbenos</h3><p>Cuéntanos fecha, lugar y número de invitados por WhatsApp.</p></div>
-   <div class="step"><i>2</i><h3>Recibe tu cotización</h3><p>Te mandamos el tamaño recomendado y el precio final en PDF.</p></div>
-   <div class="step"><i>3</i><h3>Reserva la fecha</h3><p>Con el 50% de anticipo la pista queda bloqueada para tu evento.</p></div>
-   <div class="step"><i>4</i><h3>A bailar</h3><p>Llegamos antes, la armamos, y la retiramos cuando termina la fiesta.</p></div>
+   <ul>
+    <li><b>Traslado, montaje y retiro</b><span>Incluidos hasta 30 km; sobre eso, $1.000 + IVA por km.</span></li>
+    <li><b>Mínimo 24 m²</b><span>Temporada alta (oct–mar) +10%.</span></li>
+    <li><b>Reserva con 50% de anticipo</b><span>El saldo se paga 7 días antes del evento.</span></li>
+   </ul>
   </div>
  </div>
 </section>
@@ -265,12 +231,9 @@ footer .brand{color:var(--cream)}
 <section class="band" id="faq" style="padding-top:0">
  <div class="in" style="max-width:860px;margin-inline:auto">
   <h2 style="margin-bottom:18px">Preguntas frecuentes</h2>
-  <details><summary>¿Se puede poner sobre pasto?</summary><p>Sí, siempre que el terreno esté parejo y firme. La pista necesita una superficie plana: si hay desniveles, lo revisamos contigo antes de cotizar.</p></details>
-  <details><summary>¿Cuánto se demora el montaje?</summary><p>Coordinamos el horario con tu centro de eventos para que la pista esté lista antes de que lleguen los invitados. El retiro lo hacemos al final de la fiesta o al día siguiente, según lo que permita el lugar.</p></details>
-  <details><summary>¿Qué tamaño necesito?</summary><p>Una regla útil es 1 m² por cada 4 invitados. Para 150 invitados, una pista de unos 37 m² (6,1 × 6,1 m) funciona bien. Si quieres que todos bailen a la vez, súbele un tamaño.</p></details>
-  <details><summary>¿Es una pista con luces LED?</summary><p>No. Es una pista clásica ajedrez blanco y negro, pensada para verse elegante en fotos y combinar con cualquier decoración.</p></details>
-  <details><summary>¿Desde cuándo está disponible?</summary><p>Estamos tomando reservas para eventos desde febrero de 2027.</p></details>
-  <details><summary>¿Emiten boleta o factura?</summary><p>Sí. Somos CCC Eventos SpA y emitimos boleta o factura electrónica por cada pago.</p></details>
+  <details><summary>¿Qué tamaño necesito?</summary><p>1 m² por cada 4 invitados. Para 150 personas, unos 37 m² funciona bien.</p></details>
+  <details><summary>¿Se puede poner sobre pasto?</summary><p>Sí, si el terreno está parejo y firme. Lo revisamos contigo antes de cotizar.</p></details>
+  <details><summary>¿Emiten boleta o factura?</summary><p>Sí, somos CCC Eventos SpA y emitimos boleta o factura electrónica.</p></details>
  </div>
 </section>
 
@@ -419,10 +382,10 @@ function calc(){
 }
 /* ---------- galería de patrones alternativos ---------- */
 const PATTERNS=[
- {n:'Ajedrez clásico',d:'Blanco y negro alternado, el diseño de siempre.',f:(i,j,L,A)=>(i+j)%2?'#161616':'#FCFBF8'},
- {n:'Franjas',d:'Líneas rectas en vez de cuadrícula, se nota más alargada.',f:(i,j)=>i%2?'#161616':'#FCFBF8'},
- {n:'Marco negro, centro blanco',d:'Borde negro continuo alrededor y centro en blanco liso.',f:(i,j,L,A)=>(i===0||j===0||i===L-1||j===A-1)?'#161616':'#FCFBF8'},
- {n:'Diagonal',d:'El ajedrez girado en diagonal, efecto más dinámico.',f:(i,j)=>((i+j)%4<2)?'#161616':'#FCFBF8'}
+ {n:'Ajedrez clásico',d:'El diseño de siempre.',f:(i,j,L,A)=>(i+j)%2?'#161616':'#FCFBF8'},
+ {n:'Marco negro',d:'Borde negro, centro blanco.',f:(i,j,L,A)=>(i===0||j===0||i===L-1||j===A-1)?'#161616':'#FCFBF8'},
+ {n:'Diagonal',d:'Ajedrez girado, más dinámico.',f:(i,j)=>((i+j)%4<2)?'#161616':'#FCFBF8'},
+ {n:'Anillos concéntricos',d:'Marcos cuadrados anidados, como una diana.',f:(i,j,L,A)=>{const anillo=Math.min(i,j,L-1-i,A-1-j);return anillo%2?'#161616':'#FCFBF8'}}
 ];
 function patternsGrid(){
  $('patternsGrid').innerHTML=PATTERNS.map(p=>{
